@@ -1,0 +1,16 @@
+# Render blueprint — deploy with:  render blueprint launch
+# (or create the service from the dashboard: Node, Free, region Oregon)
+services:
+  - type: web
+    name: celestial-relay
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: node server.mjs
+    healthCheckPath: /__status
+    envVars:
+      - key: RELAY_SECRET
+        sync: false
+      - key: RELAY_ROUTES
+        value: '{"default":9000,"^/api/":3000,"^/trim":8190}'
